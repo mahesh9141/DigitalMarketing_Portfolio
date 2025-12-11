@@ -21,8 +21,10 @@
       --radius:18px;
       --max-w:1200px;
       --transition: 300ms cubic-bezier(.2,.9,.2,1);
+      --gap:22px;
     }
 
+    /* Reset and base */
     *{box-sizing:border-box;margin:0;padding:0}
     html,body{height:100%}
     body{
@@ -32,19 +34,21 @@
       -webkit-font-smoothing:antialiased;
       -moz-osx-font-smoothing:grayscale;
       line-height:1.45;
+      -webkit-font-feature-settings: "liga" 0;
     }
     a{color:inherit;text-decoration:none}
-    .wrap{max-width:var(--max-w);margin:28px auto;padding:24px}
+    .wrap{max-width:var(--max-w);margin:20px auto;padding:20px}
 
     /* Header */
-    header{display:flex;align-items:center;justify-content:space-between;padding:8px 0}
-    .brand{display:flex;align-items:center;gap:14px}
+    header{display:flex;align-items:center;justify-content:space-between;padding:8px 0;gap:12px}
+    .brand{display:flex;align-items:center;gap:12px}
     .logo{
       width:48px;height:48px;border-radius:8px;display:flex;align-items:center;justify-content:center;
       background:linear-gradient(135deg,var(--accent),var(--accent-2));
       color:#071321;font-weight:800;font-size:18px;box-shadow:0 8px 28px rgba(255,122,45,0.12);
+      flex-shrink:0;
     }
-    nav{display:flex;gap:20px;align-items:center}
+    nav{display:flex;gap:14px;align-items:center}
     nav a{color:var(--muted);padding:8px;border-radius:8px;font-weight:600}
     nav a:hover{color:#fff;background:rgba(255,255,255,0.02)}
     .hire{
@@ -52,8 +56,27 @@
       font-weight:700;color:#071321;
     }
 
+    /* Mobile nav (hamburger) */
+    .hamburger {
+      display:none;
+      width:44px;height:44px;border-radius:10px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03);
+      align-items:center;justify-content:center;cursor:pointer;
+    }
+    .hamburger:focus{outline:none;box-shadow:var(--glow)}
+    .mobile-menu{
+      position:fixed;inset:0;background:rgba(2,6,23,0.6);display:none;z-index:1400;
+      justify-content:flex-end;
+    }
+    .mobile-menu .panel{
+      width:320px;max-width:85%;height:100%;background:linear-gradient(180deg,#07121a,#0b1822);padding:28px;
+      box-shadow: -20px 0 60px rgba(0,0,0,0.6); display:flex;flex-direction:column;gap:18px;
+    }
+    .mobile-menu.show{display:flex}
+    .mobile-menu a{color:var(--muted);padding:12px;border-radius:10px}
+    .mobile-menu a:hover{color:#fff;background:rgba(255,255,255,0.02)}
+
     /* Hero */
-    .hero{margin-top:18px;padding:64px 48px;border-radius:14px;position:relative;overflow:hidden;
+    .hero{margin-top:18px;padding:56px;border-radius:14px;position:relative;overflow:hidden;
       background:
         radial-gradient(420px 220px at 6% 50%, rgba(255,122,45,0.06), transparent 10%),
         radial-gradient(420px 220px at 96% 40%, rgba(107,124,255,0.03), transparent 8%),
@@ -61,249 +84,137 @@
       box-shadow:var(--card-shadow);
     }
     .kicker{text-transform:uppercase;color:var(--accent);font-weight:700;letter-spacing:1px;font-size:0.85rem;text-align:center}
-    .hero .headline{display:flex;justify-content:center;gap:12px;align-items:baseline;margin-top:12px}
-    .hero .headline .hi{font-family:'Playfair Display',serif;font-size:3rem;font-weight:800}
-    .hero .headline .name{font-family:'Playfair Display',serif;font-size:3rem;font-weight:800;color:var(--accent)}
-    .lead{margin-top:18px;color:var(--muted);font-size:1.05rem;max-width:820px;text-align:center;margin-left:auto;margin-right:auto}
+    .hero .headline{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;align-items:baseline;margin-top:12px}
+    .hero .headline .hi{font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:800}
+    .hero .headline .name{font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:800;color:var(--accent)}
+    .lead{margin-top:14px;color:var(--muted);font-size:1rem;max-width:820px;text-align:center;margin-left:auto;margin-right:auto}
 
-    .ctas{display:flex;gap:14px;margin-top:24px;justify-content:center}
+    .ctas{display:flex;gap:12px;margin-top:18px;justify-content:center}
     .btn-primary{
-      background:linear-gradient(90deg,var(--accent),var(--accent-2));padding:12px 20px;border-radius:12px;color:#071321;font-weight:800;
+      background:linear-gradient(90deg,var(--accent),var(--accent-2));padding:10px 16px;border-radius:12px;color:#071321;font-weight:800;
       box-shadow:0 8px 26px rgba(255,122,45,0.08);border:0;cursor:pointer;
       transition:transform var(--transition), box-shadow var(--transition);
     }
-    .btn-primary:hover{transform:translateY(-4px);box-shadow:var(--card-shadow-hover)}
+    .btn-primary:hover{transform:translateY(-3px);box-shadow:var(--card-shadow-hover)}
 
-    .stats{display:flex;gap:48px;margin-top:36px;justify-content:center}
-    .stat{min-width:120px;text-align:center;background:rgba(255,255,255,0.02);padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);
+    .stats{display:flex;gap:18px;margin-top:28px;justify-content:center;flex-wrap:wrap}
+    .stat{min-width:100px;text-align:center;background:rgba(255,255,255,0.02);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);
       transition:transform var(--transition), box-shadow var(--transition), border-color var(--transition);
-      will-change:transform,box-shadow;
     }
-    .stat:focus-within, .stat:hover{
-      transform:translateY(-8px) scale(1.02);
-      box-shadow: var(--glow);
-      border-color: rgba(255,122,45,0.35);
-    }
-    .stat .num{font-weight:800;color:var(--accent);font-size:1.6rem}
-    .stat .label{color:var(--muted);margin-top:8px;font-weight:600}
+    .stat:hover,.stat:focus-within{transform:translateY(-6px);box-shadow:var(--glow);border-color:rgba(255,122,45,0.35)}
+    .stat .num{font-weight:800;color:var(--accent);font-size:1.4rem}
+    .stat .label{color:var(--muted);margin-top:6px;font-weight:600}
 
-    /* Sections */
-    section{margin-top:56px}
-    .section-head{text-align:center;margin-bottom:20px}
-    .section-head h2{font-family:'Playfair Display',serif;font-size:3rem;margin-bottom:6px}
-    .section-head p{color:var(--muted);max-width:820px;margin:0 auto}
+    /* Section headers */
+    section{margin-top:48px}
+    .section-head{text-align:center;margin-bottom:8px}
+    .section-head h2{font-family:'Playfair Display',serif;font-size:2.2rem;margin-bottom:6px}
+    .section-head p{color:var(--muted);max-width:820px;margin:0 auto;font-size:0.95rem}
 
-    /* Services grid & card hover */
-    .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:22px}
+    /* Grids */
+    .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);margin-top:18px}
     .service-card{
       background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
-      border-radius:14px;padding:28px;border:1px solid rgba(255,255,255,0.03);min-height:190px;box-shadow:0 10px 30px rgba(2,6,23,0.5);
+      border-radius:14px;padding:20px;border:1px solid rgba(255,255,255,0.03);min-height:160px;box-shadow:0 10px 24px rgba(2,6,23,0.45);
       transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
-      will-change:transform,box-shadow;
-      display:flex;flex-direction:column;gap:10px;
+      display:flex;flex-direction:column;gap:8px;
     }
-    .service-card:hover,
-    .service-card:focus-within{
-      transform:translateY(-8px) scale(1.02);
-      box-shadow: var(--glow);
-      border-color: rgba(255,122,45,0.28);
-    }
-    .service-icon{width:56px;height:56px;border-radius:12px;background:linear-gradient(90deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:700;color:#071321;margin-bottom:8px}
-    .service-title{font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:6px}
-    .service-desc{color:var(--muted);flex:1}
+    .service-card:hover,.service-card:focus-within{transform:translateY(-8px) scale(1.02);box-shadow:var(--glow);border-color:rgba(255,122,45,0.28)}
+    .service-icon{width:52px;height:52px;border-radius:12px;background:linear-gradient(90deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:700;color:#071321;margin-bottom:8px}
+    .service-title{font-family:'Playfair Display',serif;font-size:1.05rem;margin-bottom:4px}
+    .service-desc{color:var(--muted);flex:1;font-size:0.95rem}
 
-    /* Case studies / cards */
-    .case-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:18px}
-    .case-card{
-      background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
-      padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);
-      transition:transform var(--transition),box-shadow var(--transition),border-color var(--transition);
-      will-change:transform,box-shadow;
-    }
-    .case-card:hover,.case-card:focus-within{
-      transform:translateY(-8px) scale(1.015);
-      box-shadow: var(--glow);
-      border-color: rgba(255,122,45,0.28);
-    }
-    .case-card h4{margin-bottom:8px}
-    .case-card p{color:var(--muted);line-height:1.4}
+    .case-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:14px}
+    .case-card{background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);transition:all var(--transition)}
+    .case-card:hover{transform:translateY(-6px);box-shadow:var(--glow);border-color:rgba(255,122,45,0.22)}
 
-    /* Skills / chips */
-    .skill-grid{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
-    .skill-chip{
-      background:rgba(255,255,255,0.02);padding:8px 12px;border-radius:999px;color:var(--muted);font-weight:700;border:1px solid rgba(255,255,255,0.03);
-      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
-    }
-    .skill-chip:hover,.skill-chip:focus{
-      transform:translateY(-6px) scale(1.03);
-      box-shadow: 0 10px 30px rgba(255,122,45,0.10);
-      border-color: rgba(255,122,45,0.22);
-    }
+    /* Skills */
+    .skill-grid{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+    .skill-chip{background:rgba(255,255,255,0.02);padding:8px 12px;border-radius:999px;color:var(--muted);font-weight:700;border:1px solid rgba(255,255,255,0.03)}
+    .skill-chip:hover{transform:translateY(-6px);box-shadow:0 10px 30px rgba(255,122,45,0.08);border-color:rgba(255,122,45,0.18)}
 
-    /* About card */
-    .about-grid{display:grid;grid-template-columns:420px 1fr;gap:36px;align-items:center;margin-top:24px}
-    .about-card{
-      background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
-      border-radius:18px;padding:36px;text-align:center;border:1px solid rgba(255,255,255,0.03);
-      transition:transform var(--transition),box-shadow var(--transition),border-color var(--transition);
-      display:flex;
-      flex-direction:column;
-      align-items:center;
-      gap:12px;
-    }
-    .about-card:hover,.about-card:focus-within{
-      transform:translateY(-8px) scale(1.02);
-      box-shadow: var(--glow);
-      border-color: rgba(255,122,45,0.28);
-    }
-
-    /* Avatar replaced by image */
-    .avatar-img {
-      width:110px;
-      height:110px;
-      border-radius:50%;
-      overflow:hidden;
-      display:block;
-      border:4px solid rgba(255,255,255,0.04);
-      box-shadow: 0 6px 20px rgba(0,0,0,0.35);
-      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
-    }
-    .avatar-img img {
-      width:100%;
-      height:100%;
-      object-fit:cover;
-      display:block;
-    }
-    .avatar-img:hover, .avatar-img:focus {
-      transform: translateY(-6px) scale(1.03);
-      border-color: rgba(255,122,45,0.18);
-      box-shadow: var(--glow);
-    }
-
-    .about-head{font-family:'Playfair Display',serif;font-size:2.4rem;color:#fff;font-weight:800}
-    .about-text{color:var(--muted);margin-top:16px}
-    .about-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}
-    .about-stat{background:rgba(255,255,255,0.02);padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);transition:all var(--transition)}
-    .about-stat:hover{box-shadow:0 12px 34px rgba(255,122,45,0.06);border-color:rgba(255,122,45,0.18)}
+    /* About */
+    .about-grid{display:grid;grid-template-columns:360px 1fr;gap:28px;align-items:start;margin-top:18px}
+    .about-card{background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);border-radius:18px;padding:28px;text-align:center;border:1px solid rgba(255,255,255,0.03);display:flex;flex-direction:column;align-items:center;gap:12px}
+    .avatar-img { width:120px;height:120px;border-radius:50%;overflow:hidden;border:4px solid rgba(255,255,255,0.04);box-shadow:0 6px 20px rgba(0,0,0,0.35);transition:transform var(--transition)}
+    .avatar-img img{width:100%;height:100%;object-fit:cover;display:block}
+    .about-list ul{list-style:disc;padding-left:18px;color:var(--muted);line-height:1.6}
+    .about-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
+    .about-stat{background:rgba(255,255,255,0.02);padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03)}
 
     /* Contact */
-    .contact-grid{display:grid;grid-template-columns:1fr 560px;gap:36px;margin-top:28px;align-items:start}
-    .icon-square{width:48px;height:48px;border-radius:10px;background:linear-gradient(90deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:#071321;font-weight:800}
+    .contact-grid{display:grid;grid-template-columns:1fr 520px;gap:28px;margin-top:18px;align-items:start}
+    .icon-square{width:44px;height:44px;border-radius:10px;background:linear-gradient(90deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:#071321;font-weight:800}
     form{display:flex;flex-direction:column;gap:12px}
     .row{display:flex;gap:12px}
-    input,textarea{
-      background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);border:1px solid rgba(255,255,255,0.04);padding:14px;border-radius:12px;color:#eaf2ff;
-    }
-    textarea{min-height:160px;resize:vertical}
-    .submit{background:linear-gradient(90deg,var(--accent),var(--accent-2));padding:16px;border-radius:14px;border:0;font-weight:800;color:#071321;cursor:pointer}
+    input,textarea{background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);border:1px solid rgba(255,255,255,0.04);padding:12px;border-radius:12px;color:#eaf2ff}
+    textarea{min-height:140px;resize:vertical}
+    .submit{background:linear-gradient(90deg,var(--accent),var(--accent-2));padding:14px;border-radius:14px;border:0;font-weight:800;color:#071321;cursor:pointer}
     .submit:hover{transform:translateY(-4px);box-shadow:var(--card-shadow-hover)}
 
-    /* Social icons wrapper & styles */
-    .social-list{display:flex;gap:10px;margin-top:8px}
-    .social-icon{
-      width:44px;height:44px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;
-      background:rgba(255,255,255,0.02);color:var(--muted);font-weight:700;border:1px solid rgba(255,255,255,0.03);
-      transition: transform var(--transition), box-shadow var(--transition), background var(--transition), color var(--transition);
-      cursor:pointer;
-    }
-    .social-icon:focus{outline:none; box-shadow:var(--glow); transform:translateY(-6px) scale(1.03); border-color:rgba(255,122,45,0.2);}
+    /* Social icons */
+    .social-list{display:flex;gap:10px;margin-top:8px;flex-wrap:wrap}
+    .social-icon{width:44px;height:44px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.02);color:var(--muted);font-weight:700;border:1px solid rgba(255,255,255,0.03);transition:all var(--transition)}
+    .social-icon svg{width:20px;height:20px;display:block}
+    .social-icon.si-in:hover{background:linear-gradient(90deg,#0a66c2,#0073b1);color:#fff;box-shadow:0 12px 30px rgba(10,102,194,0.12)}
+    .social-icon.si-ig:hover{background:linear-gradient(45deg,#feda75,#d62976,#4f5bd5);color:#071321;box-shadow:0 12px 30px rgba(246,101,148,0.12)}
 
-    .social-icon svg {
-      width:22px;
-      height:22px;
-      pointer-events: none;
-      display:block;
-    }
+    /* POPUP / Toast */
+    .popup-overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(2,6,23,0.45);z-index:1200;opacity:0;pointer-events:none;transition:opacity 160ms ease}
+    .popup-overlay.show{opacity:1;pointer-events:auto}
+    .popup{background:linear-gradient(180deg,#0f1b26,#07101a);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.04);box-shadow:0 16px 48px rgba(2,6,23,0.7);color:#eaf2ff;max-width:420px;width:92%;text-align:center}
+    .popup h3{margin-bottom:6px;color:var(--accent)} .popup p{color:var(--muted);margin-bottom:10px}
+    .popup .actions{display:flex;gap:10px;justify-content:center}
 
-    .social-icon.si-in:hover,
-    .social-icon.si-in:focus{
-      background: linear-gradient(90deg,#0a66c2 0%, #0073b1 100%);
-      color: #fff;
-      box-shadow: 0 12px 30px rgba(10,102,194,0.12);
-      transform: translateY(-6px) scale(1.03);
-    }
-    .social-icon.si-ig:hover,
-    .social-icon.si-ig:focus{
-      background: linear-gradient(45deg,#feda75 0%, #d62976 50%, #4f5bd5 100%);
-      color: #071321;
-      box-shadow: 0 12px 30px rgba(246,101,148,0.12);
-      transform: translateY(-6px) scale(1.03);
-    }
-
-    /* POPUP / Toast styles */
-    .popup-overlay{
-      position:fixed;
-      inset:0;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      background: rgba(2,6,23,0.45);
-      z-index:1200;
-      opacity:0;
-      pointer-events:none;
-      transition: opacity 180ms ease;
-    }
-    .popup-overlay.show{
-      opacity:1;
-      pointer-events:auto;
-    }
-    .popup {
-      background: linear-gradient(180deg,#0f1b26, #07101a);
-      padding:20px 22px;
-      border-radius:12px;
-      border:1px solid rgba(255,255,255,0.04);
-      box-shadow: 0 16px 48px rgba(2,6,23,0.7);
-      color:#eaf2ff;
-      max-width:420px;
-      width:90%;
-      text-align:center;
-      transform: translateY(10px);
-      transition: transform 220ms var(--transition), opacity 220ms var(--transition);
-      opacity:0.98;
-    }
-    .popup h3 { margin-bottom:8px; font-size:1.15rem; color:var(--accent); }
-    .popup p { color:var(--muted); margin-bottom:12px; }
-    .popup .actions { display:flex; gap:10px; justify-content:center; margin-top:10px; }
-    .btn-ghost {
-      background:transparent;
-      color:var(--muted);
-      padding:8px 12px;
-      border-radius:10px;
-      border:1px solid rgba(255,255,255,0.04);
-      cursor:pointer;
-    }
-    .btn-primary-sm {
-      background:linear-gradient(90deg,var(--accent),var(--accent-2));
-      color:#071321;
-      padding:8px 12px; border-radius:10px; font-weight:700; border:0; cursor:pointer;
-    }
-
-    /* small text fallback on very small screens */
-    @media (max-width:420px){
-      .social-icon{width:40px;height:40px;font-size:14px}
-      .avatar-img{width:90px;height:90px}
-    }
-
-    /* Responsive */
+    /* Responsive breakpoints */
     @media (max-width:1100px){
       .services-grid{grid-template-columns:repeat(2,1fr)}
       .case-grid{grid-template-columns:1fr}
       .about-grid{grid-template-columns:1fr}
       .contact-grid{grid-template-columns:1fr}
-    }
-    @media (max-width:640px){
-      .hero .headline .hi{font-size:2rem}
-      .hero .headline .name{font-size:2rem}
-      .services-grid{grid-template-columns:1fr}
+      .about-card{flex-direction:row;gap:12px;align-items:center;padding:18px}
+      .about-card .avatar-img{width:90px;height:90px}
     }
 
-    /* make clickable elements keyboard friendly */
-    .service-card, .case-card, .about-card, .stat, .skill-chip { outline: none; }
-    .service-card:focus-within, .case-card:focus-within, .about-card:focus-within, .stat:focus-within, .skill-chip:focus {
-      box-shadow: var(--glow);
-      transform: translateY(-8px) scale(1.02);
-      border-color: rgba(255,122,45,0.28);
+    @media (max-width:800px){
+      .wrap{padding:16px}
+      .hero{padding:36px}
+      .hero .headline .hi,.hero .headline .name{font-size:1.6rem}
+      .kicker{font-size:0.78rem}
+      .section-head h2{font-size:1.6rem}
+      .services-grid{grid-template-columns:1fr}
+      .about-grid{grid-template-columns:1fr}
+      .contact-grid{grid-template-columns:1fr}
+      .mobile-only{display:block}
+      .desktop-only{display:none}
+      .about-card{padding:18px}
+      .service-card{padding:16px}
+      .case-card{padding:12px}
+      .avatar-img{width:95px;height:95px}
+      .contact-grid{gap:16px}
+      .contact-left .contact-item p{font-size:0.95rem}
+      .row{flex-direction:column}
     }
+
+    @media (max-width:520px){
+      .wrap{margin:12px auto;padding:12px}
+      header{gap:8px}
+      nav{display:none} /* hide desktop nav on mobile */
+      .hamburger{display:flex}
+      .hero{padding:26px;border-radius:12px}
+      .lead{font-size:0.95rem}
+      .btn-primary{padding:10px 14px}
+      .services-grid{gap:14px}
+      .service-icon{width:48px;height:48px}
+      .avatar-img{width:80px;height:80px;border-width:3px}
+      .about-card{padding:14px}
+      .submit{padding:12px}
+      .popup{padding:14px}
+    }
+
+    /* small tweaks */
+    .desktop-only{display:block}
+    .mobile-only{display:none}
   </style>
 </head>
 <body>
@@ -312,11 +223,12 @@
     <!-- Header -->
     <header>
       <div class="brand">
-        <div class="logo">M</div>
-        <div style="font-weight:800;color:var(--accent);font-size:1.1rem">Mahesh</div>
+        <div class="logo" aria-hidden="true">M</div>
+        <div style="font-weight:800;color:var(--accent);font-size:1.05rem">Mahesh</div>
       </div>
 
-      <nav>
+      <!-- Desktop nav -->
+      <nav class="desktop-only" aria-label="Primary navigation">
         <a href="#home">Home</a>
         <a href="#services">Services</a>
         <a href="#portfolio">Portfolio</a>
@@ -324,7 +236,31 @@
         <a href="#contact">Contact</a>
         <a href="#hire" class="hire">Hire Me</a>
       </nav>
+
+      <!-- Hamburger for mobile -->
+      <button id="hamburger" class="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+        <svg width="18" height="12" viewBox="0 0 18 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="18" height="2" rx="1" fill="currentColor"></rect>
+          <rect y="5" width="18" height="2" rx="1" fill="currentColor"></rect>
+          <rect y="10" width="18" height="2" rx="1" fill="currentColor"></rect>
+        </svg>
+      </button>
     </header>
+
+    <!-- Mobile menu panel -->
+    <div id="mobileMenu" class="mobile-menu" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="panel" role="menu">
+        <button id="mobileClose" class="hamburger" aria-label="Close menu" style="justify-self:flex-end;align-self:flex-start;">
+          <svg width="18" height="18" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <a href="#home" role="menuitem">Home</a>
+        <a href="#services" role="menuitem">Services</a>
+        <a href="#portfolio" role="menuitem">Portfolio</a>
+        <a href="#about" role="menuitem">About</a>
+        <a href="#contact" role="menuitem">Contact</a>
+        <a href="#hire" class="hire" role="menuitem" style="margin-top:10px;display:inline-block">Hire Me</a>
+      </div>
+    </div>
 
     <!-- HERO -->
     <section class="hero" id="home" aria-label="Hero">
@@ -341,7 +277,7 @@
           I build scroll-stopping creative and conversion-first funnels that move metrics.
         </p>
 
-        <div class="ctas" style="margin-top:24px;">
+        <div class="ctas" style="margin-top:18px;">
           <a href="#portfolio" class="btn-primary" role="button">View My Work →</a>
         </div>
 
@@ -410,14 +346,14 @@
     </section>
 
     <!-- CASE STUDIES -->
-    <section id="portfolio" style="margin-top:36px">
+    <section id="portfolio">
       <div class="section-head">
         <div style="color:var(--accent);font-weight:700">WORK I DID</div>
         <h2>How My Work <span style="color:var(--accent)">Creates Impact</span></h2>
         <p style="color:var(--muted);max-width:820px;margin:0 auto">Real before–after stories that showcase problem → strategy → measurable results.</p>
       </div>
 
-      <div class="case-grid" style="max-width:1000px;margin:0 auto;padding:0 12px">
+      <div class="case-grid" style="max-width:1000px;margin:8px auto;padding:0 12px">
         <div class="case-card" tabindex="0">
           <h4>Boutique Engagement Boost</h4>
           <p style="color:var(--muted);margin-top:8px">
@@ -457,7 +393,7 @@
     </section>
 
     <!-- SKILLS & TOOLS -->
-    <section id="skills" style="margin-top:36px">
+    <section id="skills">
       <div class="section-head">
         <div style="color:var(--accent);font-weight:700">SKILLS I HAVE</div>
         <h2>Skills & <span style="color:var(--accent)">Tools</span></h2>
@@ -466,7 +402,7 @@
 
       <div style="max-width:1000px;margin:8px auto;padding:0 12px">
         <div style="display:flex;gap:36px;flex-wrap:wrap">
-          <div style="flex:1;min-width:260px">
+          <div style="flex:1;min-width:240px">
             <h4 style="margin-bottom:8px">Digital Marketing Skills</h4>
             <div class="skill-grid">
               <div class="skill-chip" tabindex="0">Social Media Strategy</div>
@@ -479,7 +415,7 @@
             </div>
           </div>
 
-          <div style="flex:1;min-width:260px">
+          <div style="flex:1;min-width:240px">
             <h4 style="margin-bottom:8px">Tools</h4>
             <div class="skill-grid">
               <div class="skill-chip" tabindex="0">Canva</div>
@@ -497,7 +433,7 @@
 
     <!-- ABOUT -->
     <section id="about">
-      <div class="section-head" style="margin-top:36px">
+      <div class="section-head" style="margin-top:10px">
         <div style="color:var(--accent);font-weight:700">ABOUT ME</div>
         <h2> Who I Am as a <span style="color:var(--accent)">Digital Marketer</span></h2>
         <p class="section-sub" style="color:var(--muted);max-width:820px;margin:0 auto">
@@ -508,13 +444,12 @@
       <div class="about-grid">
         <!-- Replaced the avatar circle with your uploaded photo -->
         <div class="about-card" tabindex="0">
-          <!-- Use the server-provided image path: /mnt/data/b74e65bc-9a5c-4c2e-88f2-63f4211ec0f2.jpg
-               If you deploy to a server, ensure the image path is correct (or copy image.png next to the HTML). -->
           <a class="avatar-img" href="#about" aria-label="Mahesh photo">
+            <!-- keep image path (image.png) in same folder or change to actual path -->
             <img src="image.png" alt="Mahesh profile photo">
           </a>
           <div style="font-weight:700;margin-top:8px">Digital Marketing Specialist</div>
-          <div style="color:var(--muted);margin-top:12px"> • Creative direction • Performance marketing • Brand systems</div>
+          <div style="color:var(--muted);margin-top:6px;font-size:0.95rem"> • Creative direction • Performance marketing • Brand systems</div>
         </div>
 
         <div>
@@ -527,7 +462,7 @@
             </ul>
           </div>
 
-          <div class="about-stats" style="margin-top:16px">
+          <div class="about-stats" style="margin-top:12px">
             <div class="about-stat" tabindex="0">
               <small style="color:var(--muted)">Certified Expert</small>
               <strong>Google & Meta</strong>
@@ -550,16 +485,16 @@
     </section>
 
     <!-- CONTACT -->
-    <section id="contact" style="margin-bottom:10px">
-      <div class="section-head" style="margin-top:36px">
+    <section id="contact">
+      <div class="section-head" style="margin-top:16px">
         <div style="color:var(--accent);font-weight:700">GET IN TOUCH</div>
         <h2>Let's Work <span style="color:var(--accent)">Together</span></h2>
         <p style="color:var(--muted);max-width:820px;margin:0 auto">Ready to take your business to the next level? Tell me about your project and I'll propose a plan.</p>
       </div>
 
-      <div class="contact-grid">
+      <div class="contact-grid" style="margin-top:12px">
         <div class="contact-left">
-          <div class="contact-item" style="display:flex;gap:12px;align-items:flex-start;margin-bottom:18px">
+          <div class="contact-item" style="display:flex;gap:12px;align-items:flex-start;margin-bottom:12px">
             <div class="icon-square">✉️</div>
             <div>
               <div style="font-weight:800">Email</div>
@@ -567,7 +502,7 @@
             </div>
           </div>
 
-          <div class="contact-item" style="display:flex;gap:12px;align-items:flex-start;margin-bottom:18px">
+          <div class="contact-item" style="display:flex;gap:12px;align-items:flex-start;margin-bottom:12px">
             <div class="icon-square">📞</div>
             <div>
               <div style="font-weight:800">Phone</div>
@@ -575,7 +510,7 @@
             </div>
           </div>
 
-          <div class="contact-item" style="display:flex;gap:12px;align-items:flex-start;margin-bottom:18px">
+          <div class="contact-item" style="display:flex;gap:12px;align-items:flex-start;margin-bottom:12px">
             <div class="icon-square">📍</div>
             <div>
               <div style="font-weight:800">Location</div>
@@ -583,41 +518,23 @@
             </div>
           </div>
 
-          <div style="margin-top:18px">
+          <div style="margin-top:10px">
             <div style="font-weight:800;margin-bottom:8px">Follow Me</div>
 
-            <!-- Social icons with SVGs, hover & background -->
+            <!-- Social icons -->
             <div class="social-list" role="list" aria-label="Follow me on social">
-              <!-- LinkedIn -->
-              <a class="social-icon si-in" 
-                 href="https://www.linkedin.com/in/mahesh-reddy-754864261/" 
-                 aria-label="LinkedIn" role="listitem" tabindex="0" target="_blank" rel="noopener noreferrer">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
-                  <path d="M4.98 3.5C4.98 4.88 3.88 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM.22 8.29h4.56V24H.22V8.29zM8.67 8.29h4.37v2.13h.06c.61-1.15 2.1-2.37 4.33-2.37 4.63 0 5.48 3.04 5.48 6.99V24h-4.56v-7.83c0-1.87-.03-4.28-2.61-4.28-2.61 0-3.01 2.04-3.01 4.14V24H8.67V8.29z"/>
-                </svg>
+              <a class="social-icon si-in" href="#" aria-label="LinkedIn" role="listitem" tabindex="0">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M4.98 3.5C4.98 4.88 3.88 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM.22 8.29h4.56V24H.22V8.29zM8.67 8.29h4.37v2.13h.06c.61-1.15 2.1-2.37 4.33-2.37 4.63 0 5.48 3.04 5.48 6.99V24h-4.56v-7.83c0-1.87-.03-4.28-2.61-4.28-2.61 0-3.01 2.04-3.01 4.14V24H8.67V8.29z"/></svg>
               </a>
-
-              <!-- Instagram -->
-              <a class="social-icon si-ig"
-                 href="https://www.instagram.com/_mahesh_a_v_?igsh=OHZnZnB3bm5reGlj"
-                 aria-label="Instagram" role="listitem" tabindex="0" target="_blank" rel="noopener noreferrer">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
-                  <path d="M7 2C4.24 2 2 4.24 2 7v10c0 2.76 2.24 5 5 5h10c2.76 
-                  0 5-2.24 5-5V7c0-2.76-2.24-5-5-5H7zm10 2c1.66 0 3 1.34 
-                  3 3v10c0 1.66-1.34 3-3 3H7c-1.66 0-3-1.34-3-3V7c0-1.66 
-                  1.34-3 3-3h10zm-5 3.5A5.5 5.5 0 1 0 17.5 13 5.51 5.51 0 0 0 
-                  12 7.5zm0 9A3.5 3.5 0 1 1 15.5 13 3.5 3.5 0 0 1 12 16.5zm4.75-11.75a1.25 1.25 
-                  0 1 1-1.25 1.25 1.25 1.25 0 0 1 1.25-1.25z"/>
-                </svg>
+              <a class="social-icon si-ig" href="#" aria-label="Instagram" role="listitem" tabindex="0">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7 2C4.24 2 2 4.24 2 7v10c0 2.76 2.24 5 5 5h10c2.76 0 5-2.24 5-5V7c0-2.76-2.24-5-5-5H7zm10 2c1.66 0 3 1.34 3 3v10c0 1.66-1.34 3-3 3H7c-1.66 0-3-1.34-3-3V7c0-1.66 1.34-3 3-3h10zm-5 3.5A5.5 5.5 0 1 0 17.5 13 5.51 5.51 0 0 0 12 7.5zm0 9A3.5 3.5 0 1 1 15.5 13 3.5 3.5 0 0 1 12 16.5zm4.75-11.75a1.25 1.25 0 1 1-1.25 1.25 1.25 1.25 0 0 1 1.25-1.25z"/></svg>
               </a>
             </div>
           </div>
         </div>
 
-        <!-- IMPORTANT: form action is used as fallback mail target.
-             We'll intercept submission with JS to show a popup, then open mailto
-             using the field values (so the user's email client opens with the draft). -->
-        <form id="contactForm" action="mailto:mahesh@example.com" method="post" enctype="text/plain">
+        <!-- contact form -->
+        <form id="contactForm" action="mailto:mahesh@example.com" method="post" enctype="text/plain" aria-label="Contact form">
           <div class="row">
             <input id="nameField" type="text" name="name" placeholder="Your Name" required>
             <input id="emailField" type="email" name="email" placeholder="Your Email" required>
@@ -629,7 +546,7 @@
       </div>
     </section>
 
-    <footer style="margin-top:40px">
+    <footer style="margin-top:28px">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
         <div style="font-weight:800;color:var(--accent)">Mahesh</div>
         <div style="color:var(--muted)">© 2025 Mahesh Digital Marketing. All rights reserved.</div>
@@ -650,6 +567,38 @@
   </div>
 
   <script>
+    /* Mobile menu toggle */
+    (function(){
+      const hamburger = document.getElementById('hamburger');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const mobileClose = document.getElementById('mobileClose');
+
+      function openMenu(){
+        mobileMenu.classList.add('show');
+        mobileMenu.setAttribute('aria-hidden','false');
+        hamburger.setAttribute('aria-expanded','true');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeMenu(){
+        mobileMenu.classList.remove('show');
+        mobileMenu.setAttribute('aria-hidden','true');
+        hamburger.setAttribute('aria-expanded','false');
+        document.body.style.overflow = '';
+      }
+
+      hamburger.addEventListener('click', function(){ openMenu(); });
+      mobileClose.addEventListener('click', function(){ closeMenu(); });
+      mobileMenu.addEventListener('click', function(e){
+        if(e.target === mobileMenu) closeMenu();
+      });
+
+      // close on escape
+      document.addEventListener('keydown', function(e){
+        if(e.key === 'Escape' && mobileMenu.classList.contains('show')) closeMenu();
+      });
+    })();
+
+    /* Contact form -> popup + mailto handling */
     (function(){
       const form = document.getElementById('contactForm');
       const overlay = document.getElementById('popupOverlay');
@@ -662,33 +611,23 @@
       const subjectField = document.getElementById('subjectField');
       const messageField = document.getElementById('messageField');
 
-      // helper to show popup
-      function showPopup() {
+      let autoOpenTimer;
+
+      function showPopup(){
         overlay.classList.add('show');
-        overlay.setAttribute('aria-hidden', 'false');
-        // focus the proceed button for accessibility
+        overlay.setAttribute('aria-hidden','false');
         popupProceed.focus();
       }
-
-      // helper to hide popup
-      function hidePopup() {
+      function hidePopup(){
         overlay.classList.remove('show');
-        overlay.setAttribute('aria-hidden', 'true');
+        overlay.setAttribute('aria-hidden','true');
       }
-
-      // build mailto URL with proper encoding
-      function buildMailto() {
-        // target email: prefer the form action host if valid otherwise fallback to displayed email
+      function buildMailto(){
         const action = (form.getAttribute('action') || '').trim();
         let to = 'mahesh@example.com';
-        if (action.startsWith('mailto:')) {
-          to = action.replace(/^mailto:/i, '');
-        } else if (action && action.indexOf('@') !== -1) {
-          to = action;
-        } else {
-          // fallback to visible email
-          to = 'maheshreddy9141@gmail.com';
-        }
+        if(action.startsWith('mailto:')) to = action.replace(/^mailto:/i, '');
+        else if(action && action.indexOf('@') !== -1) to = action;
+        else to = 'maheshreddy9141@gmail.com';
 
         const subject = encodeURIComponent(subjectField.value || 'Inquiry from website');
         const bodyLines = [
@@ -701,63 +640,38 @@
         return `mailto:${to}?subject=${subject}&body=${body}`;
       }
 
-      // When the form is submitted:
       form.addEventListener('submit', function(ev){
-        ev.preventDefault(); // prevent default mailto immediate behavior
-        // Basic validation (HTML required attributes already enforce this in most browsers)
-        if (!nameField.value.trim() || !emailField.value.trim() || !subjectField.value.trim() || !messageField.value.trim()) {
-          // if somehow empty, show a quick alert (shouldn't happen if required works)
+        ev.preventDefault();
+        if(!nameField.value.trim() || !emailField.value.trim() || !subjectField.value.trim() || !messageField.value.trim()){
           alert('Please fill in all fields before sending.');
           return;
         }
-
-        // Show popup to inform the user
         showPopup();
-
-        // Set a short auto-open timer so users that don't click proceed still get mailto:
-        // Wait 1.3s so they see popup animation, then open mail client automatically.
-        // If they'd like to cancel they can click "Close" before the timer fires.
-        autoOpenTimer = setTimeout(() => {
-          // open mailto (same-tab navigation to trigger mail client)
+        autoOpenTimer = setTimeout(()=>{
           window.location.href = buildMailto();
-          // optionally reset the form after navigating (note: navigation may open external app and tab stays)
-          try { form.reset(); } catch(e) {}
-        }, 1300);
+          try{ form.reset(); }catch(e){}
+        }, 1200);
       });
 
-      // If user clicks "Open Mail App" explicitly
       popupProceed.addEventListener('click', function(){
-        // cancel any pending auto timer
-        if (typeof autoOpenTimer !== 'undefined') clearTimeout(autoOpenTimer);
+        if(typeof autoOpenTimer !== 'undefined') clearTimeout(autoOpenTimer);
         hidePopup();
-        // open mail client
         window.location.href = buildMailto();
-        try { form.reset(); } catch(e) {}
+        try{ form.reset(); }catch(e){}
       });
 
-      // If user closes popup (they might prefer not to open mail client)
       popupClose.addEventListener('click', function(){
-        if (typeof autoOpenTimer !== 'undefined') clearTimeout(autoOpenTimer);
+        if(typeof autoOpenTimer !== 'undefined') clearTimeout(autoOpenTimer);
         hidePopup();
-        // Do not open mail client; we leave the form data so user can revise or submit again.
       });
 
-      // close popup with Escape key
-      document.addEventListener('keydown', function(e){
-        if (e.key === 'Escape' && overlay.classList.contains('show')) {
-          popupClose.click();
-        }
-      });
-
-      // click outside popup to close
       overlay.addEventListener('click', function(e){
-        if (e.target === overlay) {
-          popupClose.click();
-        }
+        if(e.target === overlay) popupClose.click();
       });
 
-      // keep variables scoped
-      let autoOpenTimer;
+      document.addEventListener('keydown', function(e){
+        if(e.key === 'Escape' && overlay.classList.contains('show')) popupClose.click();
+      });
     })();
   </script>
 </body>
